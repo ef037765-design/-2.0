@@ -1,0 +1,209 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #eef2f5; /* Строгий серый фон */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #333;
+}
+
+.trainer {
+  background: #ffffff;
+  border-radius: 4px; /* Минимум закруглений */
+  padding: 40px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border: 1px solid #d1d5db;
+}
+
+/* Заголовок и статистика */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1f2937;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stats {
+  font-size: 15px;
+  font-family: monospace; /* Для ровных цифр */
+  color: #4b5563;
+}
+.stats .divider { margin: 0 10px; color: #d1d5db; }
+
+#correct { color: #047857; } /* Темно-зеленый */
+#errors  { color: #b91c1c; } /* Темно-красный */
+
+/* Прогресс-бар */
+.progress {
+  height: 4px;
+  background: #e5e7eb;
+  margin-bottom: 30px;
+}
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #1e3a8a; /* Темно-синий */
+  transition: width 0.3s ease;
+}
+
+/* Зона вопроса */
+.question-area {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.instruction {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+.word {
+  font-family: 'Georgia', serif; /* Классический шрифт с засечками для слов */
+  font-size: 48px;
+  font-weight: 400;
+  color: #111827;
+  letter-spacing: 2px;
+  min-height: 60px;
+}
+
+/* Варианты ответов */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.options button {
+  font-size: 18px;
+  padding: 10px 24px;
+  border: 1px solid #9ca3af;
+  background: #f9fafb;
+  color: #374151;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.options button:hover:not(:disabled) {
+  background: #e5e7eb;
+  border-color: #6b7280;
+}
+
+.options button:disabled { cursor: default; }
+
+/* Строгие цвета для правильного/неправильного ответа */
+.options button.correct {
+  background: #d1fae5;
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.options button.wrong {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+/* Обратная связь */
+.feedback {
+  font-size: 16px;
+  font-weight: 500;
+  min-height: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Кнопки действий */
+.btn-primary {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  padding: 12px;
+  border: none;
+  background: #1e3a8a; /* Темно-синий */
+  color: #ffffff;
+  border-radius: 2px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.btn-primary:hover { background: #1e40af; }
+
+/* --- Экран статистики --- */
+.hidden { display: none !important; }
+
+.stats-screen {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border: 1px solid #d1d5db;
+  z-index: 1000;
+  width: 90%;
+  max-width: 400px;
+}
+
+.stats-screen h2 {
+  font-size: 20px;
+  text-transform: uppercase;
+  color: #1f2937;
+  margin-bottom: 25px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 15px;
+}
+
+.stats-details {
+  margin-bottom: 30px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #e5e7eb;
+}
+.stat-row:last-child { border-bottom: none; }
+
+.accuracy-row {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 18px;
+  color: #1e3a8a;
+}
+/* Адаптация под мобильные устройства */
+@media (max-width: 600px) {
+  .trainer { padding: 20px 15px; }
+  .header { flex-direction: column; gap: 10px; }
+  .word { font-size: 32px; }
+  .options button { padding: 8px 16px; font-size: 16px; }
+  .stats-screen { padding: 20px; width: 95%; }
+}

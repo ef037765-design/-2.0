@@ -1,0 +1,62 @@
+<!<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажёр ударений</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="trainer" id="main-trainer">
+    <header class="header">
+      <h1>Орфоэпический тренажер</h1>
+      <div class="stats">
+        <span id="correct">Верно: 0</span>
+        <span class="divider">|</span>
+        <span id="errors">Ошибки: 0</span>
+      </div>
+    </header>
+
+    <div class="progress">
+      <div id="progress-bar"></div>
+    </div>
+
+    <div class="question-area">
+      <p class="instruction">Укажите ударный слог в слове:</p>
+      <div id="word" class="word">—</div>
+    </div>
+
+    <div id="options" class="options"></div>
+
+    <div id="feedback" class="feedback"></div>
+
+    <button id="next" class="btn-primary" hidden>Следующее слово</button>
+  </main>
+
+  <!-- Экран статистики -->
+  <div id="stats-screen" class="stats-screen hidden">
+    <h2>Тренировка завершена</h2>
+    <div class="stats-details">
+      <div class="stat-row">
+        <span>Всего слов:</span>
+        <span id="final-total">0</span>
+      </div>
+      <div class="stat-row">
+        <span>Правильных ответов:</span>
+        <span id="final-correct">0</span>
+      </div>
+      <div class="stat-row">
+        <span>Допущено ошибок:</span>
+        <span id="final-wrong">0</span>
+      </div>
+      <div class="stat-row accuracy-row">
+        <span>Точность:</span>
+        <span id="accuracy">0%</span>
+      </div>
+    </div>
+    <button id="restart-btn" class="btn-primary">Начать заново</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
